@@ -16,10 +16,10 @@ Then we'll typically have a bootstrap file that requires Bart's bootstrap file.
 
 ```php
 <?php
-$bart_src = self::root() . '/vendor/box/bart/src';
-$bart_common = "$bart_src/Bart/bart-common.php";
+$bartSrc = self::root() . '/vendor/box/bart/src';
+$bartCommon = "$bart_src/Bart/bart-common.php";
 
-if (!file_exists($bart_common))
+if (!file_exists($bartCommon))
 {
 	echo <<<HELP
 Cannot find required Bart code in the local path.
@@ -32,9 +32,9 @@ HELP;
 	exit(1);
 }
 
-require_once $bart_common;
+require_once $bartCommon;
 
-\Bart\Autoloader::register_autoload_path($bart_src);
+\Bart\Autoloader::register_autoload_path($bartSrc);
 ```
 
 # Key Classes
@@ -43,6 +43,7 @@ Bart is structured using PHP Namespaces. All classes in Bart are defined within 
 * [[Autoloading]]
 * [[Dependency Injection|Diesel]]
 * [[PHP Global System Method Wrappers|Shell]]
+* [[Gerrit]]
 * [[SSHWrapper]]
 * [[Configuration]]
 * [[Curl]]
