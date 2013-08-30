@@ -17,7 +17,7 @@ Then we'll typically have a bootstrap file that requires Bart's bootstrap file.
 ```php
 <?php
 $bartSrc = self::root() . '/vendor/box/bart/src';
-$bartCommon = "$bart_src/Bart/bart-common.php";
+$bartCommon = "$bartSrc/Bart/bart-common.php";
 
 if (!file_exists($bartCommon))
 {
