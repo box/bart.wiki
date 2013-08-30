@@ -37,6 +37,12 @@ require_once $bartCommon;
 \Bart\Autoloader::register_autoload_path($bartSrc);
 ```
 
+# Conventions
+Bart was originally written using an internal style guide. In late 2012, the choice was made to adopt the [PHP Framework Interoperability Group](https://github.com/php-fig/fig-standards/tree/master/accepted) standards. There are still non-minimal remnants of the non-FIG coding styles throughout the code base. All new code should be written in adherence to the FIG styles.
+
+# Development Environment
+Bart was developed primarily using [IntelliJ](http://www.jetbrains.com/idea/) on Mac Darwin 11.4.2 with PHP 5.3.15.
+
 # Key Classes
 Bart is structured using PHP Namespaces. All classes in Bart are defined within the parent `Bart` namespace.
 
