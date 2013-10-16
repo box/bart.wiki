@@ -12,7 +12,7 @@ The basic concept behind this basic framework is that configuration groups must 
 
 `\Bart\Configuration\Configuration` expects all configuration files to be located in the same location. The idea behind this decision is to prevent the scatter of configuration files all over the system for a single application. This fits in cleanly with the RedHat standard of, for example, placing all configuration in `/etc/app-that-uses-bart/*.conf`.
 
-You must initialize `Configuration` with the path.
+You must initialize `Configuration` with the parent directory that holds the configuration files.
 
 ```php
 <?php
@@ -21,9 +21,11 @@ You must initialize `Configuration` with the path.
 
 ## Configuration Base Class
 
-To use the framework, extend `\Bart\Configuration\Configuration`. The name of your class will be used to determine the file name on disk in which to find the INI configurations for your class. This purpose of this convention is to enforce a single approach for how files are named.
+To use the framework, extend `\Bart\Configuration\Configuration`. The name of your class will be used to determine the file name on disk in which to find the INI configurations for your class, i.e. the configuration file for the `GerritConfig` class would be named `gerrit.conf`. This purpose of this convention is to enforce a single approach for how files are named.
 
-This provides your class the following methods,
+The base class provides your class the following methods,
+* `getValue` which hands back the raw string value from the parsed INI
+* `getNumeric` which attempts to verify the numbery-ness of the raw string value parsed from the INI
 
 ### README
 The `\Bart\Configuration\Configuration` class is the base of the Configuration system. It requires that implementations define one method `README()`. The idea here is that the README method provides the reader some hint of what the author was expecting to find in the configuration file.
@@ -62,4 +64,4 @@ README;
 
 # Intended Deployment
 
-This framework is intended to be used along with a system configuration tool like [Puppet](http://puppetlabs.com/about).
+This framework is intended to be used along with a system configuration tool like [Puppet](http://puppetlabs.com/about). All determination of configuration values per environment, role, or system name should be done therein, producing a clean, human consumable INI formatted configuration file.
