@@ -16,5 +16,25 @@ $run_command_expects = new \Bart\StrictReturnValueMap($phpu, array(
 ```
 
 ## Usage With Mocks
-StrictReturnValueMap was made to be used within a callback in conjunction with `$this->will($this->returnCallback)`
+StrictReturnValueMap was made to be used in PHPUnit tests within a callback in conjunction with `$this->will($this->returnCallback)`
 
+```
+<?php
+$ssh_mock = $this->shmock('\Foo\Ssh',
+	function($shmock) use ($run_command_expects)
+	{
+		$shmock->run_command()->any()->will(
+			function(\PHPUnit_Framework_MockObject_Invocation $invocation) use ($run_command_expects)
+			{
+				return $run_command_expects->checkInvocation($invocation->parameters);
+			}
+		);
+	}
+);
+
+// Now continue with your test as normal, when completed use the 
+// verify() method to ensure all expected invocations were run
+
+$run_command_expects->verify();
+
+```
