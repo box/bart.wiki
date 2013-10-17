@@ -38,3 +38,13 @@ $ssh_mock = $this->shmock('\Foo\Ssh',
 $run_command_expects->verify();
 
 ```
+
+# Class Methods
+**__construct** (_\Bart\BaseTestCase_ $phpu, _Mixed[]_ $requests): `$map = new \Bart\StrictReturnValueMap($phpu, $invocations);`
+
+
+**checkInvocation** (_Mixed[]_ $parameters): `$map->checkInvocation($actualParameters);`
+Supply an array of parameters for the next expected invocation, if it matches the expected values the test will pass and the associated return value will be returned. If the parameters **DO NOT MATCH** the test will fail, however the scheduled return value **will still be returned.** If invocations are executed out of order the tests will fail.
+
+**verify** (): `$map->verify()`
+After all tests are complete, run verify() to ensure ALL expected invocations were run. If 10 expected invocations are supplied but only the first 5 are run **all tests will pass.** To ensure ALL 10 are run as expected, run the verify() method
