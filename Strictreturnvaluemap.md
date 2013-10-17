@@ -14,3 +14,7 @@ $run_command_expects = new \Bart\StrictReturnValueMap($phpu, array(
 	array("second command", 10, "second response")
 ));
 ```
+
+## Usage With Mocks
+StrictReturnValueMap was made to be used within a callback in conjunction with `$this->will($this->returnCallback)`
+
