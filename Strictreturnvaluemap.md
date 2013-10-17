@@ -20,17 +20,15 @@ StrictReturnValueMap was made to be used in PHPUnit tests within a callback in c
 
 ```
 <?php
-$ssh_mock = $this->shmock('\Foo\Ssh',
-	function($shmock) use ($run_command_expects)
-	{
-		$shmock->run_command()->any()->will(
-			function(\PHPUnit_Framework_MockObject_Invocation $invocation) use ($run_command_expects)
-			{
-				return $run_command_expects->checkInvocation($invocation->parameters);
-			}
-		);
-	}
-);
+$ssh_mock = $this->getMockBuilder('\Foo\Ssh')->getMock();
+$ssh_mock->expects($this->any())
+	->method('run_command')
+	->will($this->returnCallback(
+		function(\PHPUnit_Framework_MockObject_Invocation $invocation) use ($run_command_expects)
+		{
+			return $run_command_expects->checkInvocation($invocation->parameters);
+		}
+	));
 
 // Now continue with your test as normal, when completed use the 
 // verify() method to ensure all expected invocations were run
