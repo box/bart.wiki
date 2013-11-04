@@ -49,7 +49,7 @@ Bart is structured using PHP Namespaces. All classes in Bart are defined within 
 * [[Autoloading]]
 * [[Dependency Injection|Diesel]]
 * [[PHP Global System Method Wrappers|Shell]]
-  * [[Safe Shell Commands|Shell}}
+  * [[Safe Shell Commands|Shell]]
 * [[Gerrit]]
 * [[SSH Wrapper]]
 * [[Configuration]]
