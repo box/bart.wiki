@@ -24,6 +24,10 @@ The individual arguments will each be escaped and then substituted into the comm
 
 See some discussion at http://asheepapart.blogspot.com/2013/05/say-goodbye-to-php-shellexec-and-php.html
 
+## A Note on Exec
+
+If you absolutely must use `exec()` and you are interested testing the code that uses it, then check out the `\Bart\MockShell` class (defined in the `./test` directory), which will let you setup mock expectations on method parameters as well as stub the output parameter references. See more discussion at http://asheepapart.blogspot.com/2012/10/testing-shell-methods-with-phpunit.html
+
 # Other Fun Methods
 
 * `get_effective_user_name()`
@@ -31,6 +35,5 @@ See some discussion at http://asheepapart.blogspot.com/2013/05/say-goodbye-to-ph
 * `mktempdir()` Makes a temp directory
 * `rmdir()` Recursively removes a directory
 * `gethostname()` Always returns the FQDN
-
 
 
