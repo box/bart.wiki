@@ -63,5 +63,5 @@ The name "Diesel" comes from the bacronym, Dependency Injection Epic Structured 
 
 # More Discussion
 
-http://asheepapart.blogspot.com/2012/02/introduction-diesel-php-dependency.html
-http://asheepapart.blogspot.com/2012/07/php-dependency-injection-part-2.html
+* http://asheepapart.blogspot.com/2012/02/introduction-diesel-php-dependency.html
+* http://asheepapart.blogspot.com/2012/07/php-dependency-injection-part-2.html
