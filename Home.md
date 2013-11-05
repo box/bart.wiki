@@ -56,7 +56,7 @@ Bart is structured using PHP Namespaces. All classes in Bart are defined within 
 * [[SSH Wrapper]]
 * [[Curl]] and [[HttpApiClient]]
 
-See [Pages](_pages) for a full list.
+See [Pages](https://github.com/box/bart/wiki/_pages) for a full list.
 
 # Unit Testing
 
