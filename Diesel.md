@@ -65,7 +65,7 @@ $this->registerDiesel('\Bart\Shell', $mockShell);
 
 ## Why Diesel?
 
-The name "Diesel" comes from the bacronym, Dependency Injection Epic Structured Extreme Language.
+The name "Diesel" comes from the backronym, Dependency Injection Epic Structured Extreme Language.
 
 # More Discussion
 
