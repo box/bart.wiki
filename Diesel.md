@@ -55,7 +55,13 @@ Diesel::registerInstantiator('\Bart\Shell', function() use ($mockShell) {
 // Now, when some class asks for Shell, it will get this mock instance instead
 ```
 
-The [[Base Unit Test|Unit Testing]] provides a convenience method to register a instance with `Diesel`. From within your unit test, simply call `$this->registerDiesel('\Bart\Shell', $mockShell);`
+The [[Base Unit Test|Unit Testing]] provides a convenience method to register a instance with `Diesel`. It is highlighted in the snippet below.
+
+```php
+<?php
+// From within your unit test
+$this->registerDiesel('\Bart\Shell', $mockShell);
+```
 
 ## Why Diesel?
 
