@@ -8,11 +8,16 @@ With it you can,
 * Start jobs
 * Query job status
 
-Much more needs to be written about the class, but this will have to serve as a teaser until then.
+
+## Method Breakdown
+
+_To be written_
 
 # Jenkins Git Hooks
 
 `Job` plays a large part in the [[Git Hooks]] classes.
+
+**NOTE** The `\Bart\Git_Hook` namespace is part of the [[Old Bart]].
 
 ## Stop the Line
 
@@ -31,6 +36,4 @@ The `Bart\Git_Hook\Build_In_Jenkins` hook can be configured to start new Jenkins
 
 * `nobuild:<explanation>` - This flags the hook to exit early and not start a new job. It will log the $explanation.
 * `deploy` - If the `deploy` flag is specified, `Build_In_Jenkins` will alternately start a job configured as the `deploy-job` instead of the normal build. This is intended to be used as a way for a developer jump start the deployment process for a given build (assuming that it passes the tests!).
-
-**NOTE** `Build_In_Jenkins` is part of the [[Old Bart]].
 
