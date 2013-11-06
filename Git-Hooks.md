@@ -31,9 +31,9 @@ The post receive hooks functions identically to the pre-receive hook.
 # Available Checks to Run in a Hook
 ## Stop The Line
 
-This hook checks the health of a jenkins job. See below for example configuration.
+This hook checks the health of a jenkins job. See below for example configuration. See [[Jenkins]] for details of the class.
 
-
+```
     [jenkins]
     class = Stop_The_Line
     host = jenkins.example.com
@@ -46,24 +46,25 @@ This hook checks the health of a jenkins job. See below for example configuratio
     verbose = yes
 
     enabled = yes
+```
 
-
-Will check the current health of the the "the-build" on the jenkins server at `jenkins.example.com`. If the job is currently unhealthy, the 
-commit will be rejected unless the commit message contains the key "{buildfix}"
+Will check the current health of the the "the-build" on the jenkins server at `jenkins.example.com`. If the job is currently unhealthy, the commit will be rejected unless the commit message contains the key "{buildfix}"
 
 ## Gerrit Approved?
 
 This hook will verify the commit being pushed has been approved in [[Gerrit Code Review|Gerrit]]. See below for example configuration.
 
-
+```
     // BART_DIR/etc/php/hooks.conf
     [gerrit]
     ; Show progress as hook runs
     verbose = yes
     enabled = yes
-
+```
 
 You will also be required to provide a configuration file for the `GerritConfig` class. See [[Gerrit]].
 
+# Commit Message Flags
 
+A commit message flag is a way for the commit author to communicate with the build & hook system. A commit message flag is part of the commit message text and is identified by the following form, `{name}` or `{name:details}`. Some examples are `{nobuild:This commit bumps a version number}` or `{buildfix}`. The Git Hook system will parse the flags and they are used individually by each of the Hooks.
        
