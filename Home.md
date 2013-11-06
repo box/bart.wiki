@@ -54,7 +54,7 @@ Bart is structured using PHP Namespaces. All classes in Bart are defined within 
 * [[Gerrit]]
 * [[Jenkins]]
 * [[SSH Wrapper]]
-* [[Curl]] and [[HttpApiClient]]
+* [[Curl]] and [[Http Api Client]]
 
 See [Pages](https://github.com/box/bart/wiki/_pages) for a full list.
 
