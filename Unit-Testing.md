@@ -32,3 +32,7 @@ In general, this sort of testing can probably be accomplished by using better [[
 ## Reflection Helper
 
 The `Reflection_Helper` provides an easy to use interface to the basic needs of [PHP Reflection](http://php.net/manual/en/book.reflection.php). Using Reflection in your tests can often be a solution to an otherwise nasty problem of exposing private class state for manipulation during test cases.
+
+# PHPUnit Improvement
+
+See [[box/shmock|https://github.com/box/shmock]]
