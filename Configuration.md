@@ -24,8 +24,10 @@ You must initialize `Configuration` with the parent directory that holds the con
 To use the framework, extend `\Bart\Configuration\Configuration`. The name of your class will be used to determine the file name on disk in which to find the INI configurations for your class, i.e. the configuration file for the `GerritConfig` class would be named `gerrit.conf`. This purpose of this convention is to enforce a single approach for how files are named.
 
 The base class provides your class the following methods,
-* `getValue` which hands back the raw string value from the parsed INI
-* `getNumeric` which attempts to verify the numbery-ness of the raw string value parsed from the INI
+* `getValue()` - hands back the raw string value from the parsed INI
+* `getNumeric()` - attempts to verify the numbery-ness of the raw string value parsed from the INI
+* `getArray()` - Splits a comma-delimited string into an array
+* `getBool()` - Returns literal boolean value `true` or `false`
 
 ### README
 The `\Bart\Configuration\Configuration` class is the base of the Configuration system. It requires that implementations define one method `README()`. The idea here is that the README method provides the reader some hint of what the author was expecting to find in the configuration file.
