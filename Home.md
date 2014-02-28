@@ -43,6 +43,8 @@ Bart was originally written using an internal style guide. In late 2012, the cho
 # Development Environment
 Bart was developed primarily using [IntelliJ](http://www.jetbrains.com/idea/) on Mac Darwin 11.4.2 with PHP 5.3.15.
 
+As of March 2014, Bart requires PHP 5.4 or higher.
+
 # Key Classes
 Bart is structured using PHP Namespaces. All classes in Bart are defined within the parent `Bart` namespace.
 
