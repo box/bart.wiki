@@ -54,6 +54,7 @@ Bart is structured using PHP Namespaces. All classes in Bart are defined within 
 * [[PHP Global System Method Wrappers|Bart Shell]]
   * [[Safe Shell Commands|Bart Shell]]
 * [[Gerrit]]
+* [[Git Hooks]]
 * [[Jenkins]]
 * [[SSH Wrapper]]
 * [[Curl]] and [[Http Api Client]]
