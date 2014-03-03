@@ -1,6 +1,6 @@
 # Git Hooks
 
-Bart provides an extensible git hook framework. The framework can be used to power the hooks for all of your git projects.
+Bart provides an extensible git hook framework. The framework can be used to power the [git hooks](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) for all of your git projects.
 
 ## Code Heterogeneity
 
