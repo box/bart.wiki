@@ -121,7 +121,7 @@ To get around this manual labor, we wrote a `GitHookAction` that will update the
 ```ini
 ;; configuration snippet from BART_DIR/etc/php/hooks.conf
 [gerrit-merge]
-;; Configuration for Gerrit located in gerrit.conf
+;; NOTE that a separate configuration for underlying Gerrit service is located in gerrit.conf
 class = GerritMerge
 enabled = yes
 ```
