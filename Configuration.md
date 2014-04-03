@@ -64,6 +64,29 @@ README;
 	}
 ```
 
+## Testing that your README stays Up to Date
+
+What's the biggest problem with documentation? The fact that it's always out of date! `=)`
+
+The unit test class `ConfigurationTest` exposes a method named `assertREADME()` which will actually write the README method for a given configuration class to disk. It then creates an instance of the class using the README's text as its actual configuration file. Using this instance, the test then iterates over each public method on the configuration class and asserts that it loads a value without raising an exception.
+
+Long story short: it asserts that your README is a realistic representation of a config file's contents.
+
+To make testing your READMEs easy, you can mixin the `ConfigurationBaseTests` trait to your Test class, which will add a single test method to your test class: `testReadme()`. The trait requires that you implement a single method named `configFileName()` (Sorry that it's not completely automated, but this reduces complexity).
+
+```php
+class GerritConfigTest extends BaseTestCase
+{
+	// This adds a single test method to assert the README method on GerritConfigs
+	use ConfigurationBaseTests;
+
+	private function configFileName()
+	{
+		return 'gerrit.conf';
+	}
+}
+```
+
 # Intended Deployment
 
 This framework is intended to be used along with a system configuration tool like [Puppet](http://puppetlabs.com/about). All determination of configuration values per environment, role, or system name should be done therein, producing a clean, human consumable INI formatted configuration file.
