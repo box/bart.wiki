@@ -68,16 +68,19 @@ README;
 
 What's the biggest problem with documentation? The fact that it's always out of date! `=)`
 
-The unit test class `ConfigurationTest` exposes a method named `assertREADME()` which will actually write the README method for a given configuration class to disk. It then creates an instance of the class using the README's text as its actual configuration file. Using this instance, the test then iterates over each public method on the configuration class and asserts that it loads a value without raising an exception.
+One design decision behind the configuration class structure was to make sure that documentation stays up to date with reality. To accomplish this, we turned to unit tests. Specifically, the `ConfigurationTest` test class statically exposes a `assertREADME()` method to verify your configuration class' README is valid.
 
-Long story short: it asserts that your README is a realistic representation of a config file's contents.
+Behind the scenes, it actually writes the README method for a given configuration class to disk and then creates an instance of the class using the README's text as its actual configuration file. Using this instance, the test then iterates over each public method on the configuration class and asserts that it loads a value without raising an exception.
 
-To make testing your READMEs easy, you can mixin the `ConfigurationBaseTests` trait to your Test class, which will add a single test method to your test class: `testReadme()`. The trait requires that you implement a single method named `configFileName()` (Sorry that it's not completely automated, but this reduces complexity).
+**Long story short**: it asserts that your README is a realistic representation of a config file's contents.
+
+We made calling the method easy by wrapping it inside a trait. Mixin the `ConfigurationBaseTests` trait to your Test class, and it will add a single test method to your test class: `testReadme()`. The trait requires that you implement a single method named `configFileName()` (Sorry that it's not completely automated, but this reduces complexity). See the example below.
 
 ```php
 class GerritConfigTest extends BaseTestCase
 {
 	// This adds a single test method to assert the README method on GerritConfigs
+	// So now when you run `phpunit` this class will execute that test method.
 	use ConfigurationBaseTests;
 
 	private function configFileName()
