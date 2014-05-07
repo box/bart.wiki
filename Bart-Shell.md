@@ -28,6 +28,14 @@ See some discussion at http://asheepapart.blogspot.com/2013/05/say-goodbye-to-ph
 
 If you absolutely must use `exec()` and you are interested testing the code that uses it, then check out the `\Bart\MockShell` class (defined in the `./test` directory), which will let you setup mock expectations on method parameters as well as stub the output parameter references. See more discussion at http://asheepapart.blogspot.com/2012/10/testing-shell-methods-with-phpunit.html
 
+# Reading from STDIN
+
+You have two options to read data from STDIN.
+
+ * `Shell::std_in()` which will continue reading from STDIN until it reaches an empty line
+ * `Shell::std_in_secret()` which will prompt the user for input and not echo back the typed characters. This is useful for prompting for secrets or passwords. If you _are_ prompting for things like passwords, you may consider using the [\Bart\Configuration](https://github.com/box/bart/wiki/Configuration) class.
+
+
 # Other Fun Methods
 
 * `get_effective_user_name()`
