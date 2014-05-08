@@ -29,7 +29,8 @@ The base class provides your class the following methods,
 * `getArray()` - Splits a comma-delimited string into an array
 * `getBool()` - Returns literal boolean value `true` or `false`
 * `getCurrentUsername()` - Returns string representation of the [effective username](http://www.lst.de/~okir/blackhats/node23.html).
-* `getSecret()` - Prompts user for (hidden) input and returns string of the user entered value. Note that this is currently limited to one line of input (i.e. terminates on new line). The value is cached such that new instances of the class can use the cached value without re-prompting the user.
+* `getCurrentPassword()` - Prompts user for hidden input and returns string of the user entered value. Note that this is currently limited to one line of input (i.e. terminates on new line). The value is statically cached between any class that extends `Configuration`, such that user is prompted for their password only once.
+* `getSecret()` - Prompts user for hidden input and returns string of the user entered value. Note that this is currently limited to one line of input (i.e. terminates on new line). The value is statically cached between *instances* of the specific `Configuration` implementation, such that the user is prompted only once for the specific secret.
 
 ### README
 The `\Bart\Configuration\Configuration` class is the base of the Configuration system. It requires that implementations define one method `README()`. The idea here is that the README method provides the reader some hint of what the author was expecting to find in the configuration file.
