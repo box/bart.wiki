@@ -1,5 +1,3 @@
-# PHP Primitives, Extended
-
 Out of the box, PHP has a lot of support for wrangling primitive values, but still leaves a bit to be desired. The `Bart\Primitives` namespace has a few classes to help fill the gaps.
 
 # Numbers
