@@ -6,6 +6,10 @@ Dealing with configuration is always a challenge. I've gone through several iter
 
 The basic concept behind this basic framework is that configuration groups must be well defined. So, a configuration group has an INI file with a well defined schema and a PHP class that models the INI file.
 
+## Full Example
+
+See [GerritConfig.php](https://github.com/box/bart/blob/master/src/Bart/Configuration/GerritConfig.php)
+
 # How It Works
 
 ## Initialization
@@ -35,7 +39,7 @@ The base class provides your class the following methods,
 ### README
 The `\Bart\Configuration\Configuration` class is the base of the Configuration system. It requires that implementations define one method `README()`. The idea here is that the README method provides the reader some hint of what the author was expecting to find in the configuration file.
 
-In the following example, the README() method presents what the `GerritConfig` class expects to find in the `gerrit.conf` file.
+In the following example, the `README()` method presents what the [GerritConfig.php](https://github.com/box/bart/blob/master/src/Bart/Configuration/GerritConfig.php) class expects to find in the `gerrit.conf` file.
 
 ```php
 <?php
