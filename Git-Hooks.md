@@ -14,7 +14,7 @@ A `GitHookAction` is akin to an atomic function run during a Git Hook. Using `Gi
 
 # Getting Started
 
-In order to get started, the `GitHookController` needs to be instantiated with the information about the Git repository and the hook name. The suggested way to do this is to link a PHP script from the `.git/hooks` directory of the repository, which will know the repository and hook information. There an example of such a script checked into Bart at [bart:///bin/git-hook-runner](https://github.com/box/bart/blob/master/bin/git-hook-runner).
+In order to get started, the `GitHookController` needs to be instantiated with the information about the Git repository and the hook name. The suggested way to do this is to link a PHP script from the `.git/hooks` directory of the repository, which will know the repository and hook information. See an example script at [bart:///bin/git-hook-runner](https://github.com/box/bart/blob/master/bin/git-hook-runner). It's not the exact script that we use, but it's close.
 
 ## Setting up the configurations
 
@@ -31,7 +31,7 @@ Currently Bart supports `pre-receive` and `post-receive`. This is mainly due to 
 
 # Hooking up an action to a hook runner
 
-An action is associated with a type of Git Hook (i.e. a `GitHookRunner`), by listing the FQCN to the `GitHookAction` in the project configuration file. See below for an example of running `GerritApproved` during the Git pre-receive hook and two hooks during post-receive.
+An action is associated with a type of Git Hook (i.e. a `GitHookRunner`), by listing the [FQCN](http://php.net/manual/en/language.namespaces.rules.php) of the `GitHookAction` in the project configuration file. See below for an example of running `GerritApproved` during the Git pre-receive hook and two hooks during post-receive.
 
 ```ini
 [pre_receive]
@@ -61,7 +61,7 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 
 *Please NOTE* `JiraComment` relies on two types of configuration:
 1. The system configuration outlined in [[JiraClient]]
-2. `GitHookConfig` configuration defined for `jira.comment_template`
+1. `GitHookConfig` configuration defined for `jira.comment_template`
 
 # History and deprecation
 
