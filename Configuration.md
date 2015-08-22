@@ -10,6 +10,10 @@ The basic concept behind this basic framework is that configuration groups must 
 
 See [GerritConfig.php](https://github.com/box/bart/blob/master/src/Bart/Configuration/GerritConfig.php)
 
+## See Also, `ProjectConfiguration`
+
+The [[ProjectConfiguration]] class is a special implementation of `Configuration` based on the assumption that all configuration files are checked into the same project repository as the code using them.
+
 # How It Works
 
 ## Initialization
