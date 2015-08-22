@@ -19,9 +19,9 @@ The second limitation was adoption. Needing to manage configuration with a separ
 
 In order to get started with project configurations,
 
-1. The Git repository needs an `etc/` directory at its root. See [Bart's etc](https://github.com/box/bart/tree/master/etc) for example. 
+1. The Git repository needs an `etc/` directory at its root. See [Bart's etc](https://github.com/box/bart/tree/master/etc) for example.
 1. Put your appropriately named files in the `etc/` directory.
-1. That's it! Everything else is the same as [[Configuration]].
+1. That's it! Everything else is the same as [[Configuration]] with the convenient exception that there is no need to configure a parent directory.
 
 # Using a Project Configuration class
 
