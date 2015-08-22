@@ -5,7 +5,7 @@ The Git Hook framework is a tool for managing [Git Hooks](http://git-scm.com/boo
 # Components & Terminology
 
 The key components to the Git Hooks are
-* The configuration, `\Bart\GitHook\GitHookConfig`, which is where the hooks per project are specified 
+* The configuration, `\Bart\GitHook\GitHookConfig`, which is where the hooks per project are specified
 * The controller, `\Bart\GitHook\GitHookController`, which coordinates running any given hook
 * The runners, implementing `\Bart\GitHook\GitHookRunner`, which represent the actual "Git Hook" concept and group together each of the unique actions to take during a Git Hook run
 * The actions, implementing `\Bart\GitHook\GitHookAction`, which perform the actual work
@@ -28,6 +28,12 @@ Currently Bart supports `pre-receive` and `post-receive`. This is mainly due to 
 * `notifications.emergency_notification_email` (optional) If there is an emergency detected in a commit message, then email the address specified by this configuration. If this configuration has no value, then no email is sent.
 * `notifications.subject` (optional) Used for the email subject for the emergency notifications
 * `notifications.body` (optional) Used for the email body for the emergency notifications
+
+## Emergencies
+
+In the case of emergency, it might be undesirable to run the Hooks. In such a case, set the *very first* characters of the commit message to `EMERGENCY`. This will signal the `GitHooController` to skip all the hooks. 
+
+If the configuration is set to send a notification email, then an email will be sent.
 
 # Hooking up an action to a hook runner
 
