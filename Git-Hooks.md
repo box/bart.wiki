@@ -60,6 +60,7 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 `JiraComment` will post a comment on any ticket mentioned in a commit message. 
 
 *Please NOTE* `JiraComment` relies on two types of configuration:
+
 1. The system configuration outlined in [[JiraClient]]
 1. `GitHookConfig` configuration defined for `jira.comment_template`
 
