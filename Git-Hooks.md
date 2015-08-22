@@ -1,134 +1,78 @@
 # Git Hooks
 
-Bart provides an extensible git hook framework. The framework can be used to power the [git hooks](http://git-scm.com/book/en/Customizing-Git-Git-Hooks) for all of your git projects.
+The Git Hook framework is a tool for managing [Git Hooks](http://git-scm.com/book/en/Customizing-Git-Git-Hooks). Driven by straightforward configuration, they provide the ability to power hooks for all of your Git projects.
 
-## Code Heterogeneity
+# Components & Terminology
 
-The Git Hook code was some of the first code contributed to the Bart codebase and hasn't been given the love it deserves as the rest of the codebase evolved. This manifests in two places:
+The key components to the Git Hooks are
+* The configuration, `\Bart\GitHook\GitHookConfig`, which is where the hooks per project are specified 
+* The controller, `\Bart\GitHook\GitHookController`, which coordinates running any given hook
+* The runners, implementing `\Bart\GitHook\GitHookRunner`, which represent the actual "Git Hook" concept and group together each of the unique actions to take during a Git Hook run
+* The actions, implementing `\Bart\GitHook\GitHookAction`, which perform the actual work
 
-1. The naming convention is not FIG compliant
-1. The configuration system still uses the classic `Bart\Config_Parser` syntax and hard-coded file location
+A `GitHookAction` is akin to an atomic function run during a Git Hook. Using `GitHookAction` classes allows users to cleanly separate the concerns of each Git hook. For example, if during a `post-receive` run, a user wants to close a code review and send an email. Then both of those would be individual `GitHookAction` classes configured to run by the `\Bart\GitHook\PostReceiveRunner`.
 
-Newer code developed in the module adheres to new standards, in the hope of incremental improvement.
+# Getting Started
 
-# Introduction
+In order to get started, the `GitHookController` needs to be instantiated with the information about the Git repository and the hook name. The suggested way to do this is to link a PHP script from the `.git/hooks` directory of the repository, which will know the repository and hook information. There an example of such a script checked into Bart at [bart:///bin/git-hook-runner](https://github.com/box/bart/blob/master/bin/git-hook-runner).
 
-The heart of the Git Hook framework is the `GitHookController` class, which fires off a `GitHookRunner` to run each of the `GitHookAction` *classes* configured for the given *git* hook. 
+## Setting up the configurations
 
-For example, imagine you have a post-receive hook that needs to both start a build in Jenkins and also needs to update a review status in Gerrit. There are two git hook classes that provide this functionality, respectively `Bart\Git_Hook\Build_In_Jenkins` and `Bart\Git_Hook\GerritMerge`. To hook these up to run when your hook runs, you would configure `hooks.conf` (described below) to run both of these classes for the `post-receive` hook runner.
+The `GitHookController` will need to know some basic info about the repository. This information is managed by the [[ProjectConfiguration]] class, `\Bart\GitHook\GitHookConfig`. This means the project will need to have a `.conf` file checked into the repository at path `./etc/githook.conf`. See the `README()` method of `GitHookConfig` for an example.
 
-## System Configuration
+Currently Bart supports `pre-receive` and `post-receive`. This is mainly due to the fact that there hasn't been demand for any other runner types.
 
-The `git-hook-runner` is designed to be a generic script such that it can be reused for any git project repository. The intended use is that the literal hooks in each of your git repositories are symlinks to the bart `git-hook-runner` script, or your own wrapper script for it.
+### Global Configurations
 
-This will require a little bit of system configuration on your part. See below for an example.
+* `general.valid_refs` (required) specifies a list of Git refs which should be handled by the Controller. All other refs will be ignored.
+* `notifications.emergency_notification_email` (optional) If there is an emergency detected in a commit message, then email the address specified by this configuration. If this configuration has no value, then no email is sent.
+* `notifications.subject` (optional) Used for the email subject for the emergency notifications
+* `notifications.body` (optional) Used for the email body for the emergency notifications
 
-The following system configuration assumes you have may have existing executable hooks collected in a `$hookName.d` directory, e.g. `pre-receive.d` holds all the scripts to run for the git `pre-receive` hook. This makes it possible to adopt the Bart Git Hooks without having to wholesale replace your existing hooks. See [[https://gist.github.com/asheepapart/9282466]] for an example script to do this.
+# Hooking up an action to a hook runner
 
-```shell
-# Let's assume this is your upstream git repository
-cd /var/lib/gitosis/repositories/your-proj.git
-
-# Hook up a pre-recieve hook to run the Bart git hooks
-# Ideally, your system configuration tool would do this for you.
-ln -s /usr/local/lib/bart/bin/git-hook-runner ./hooks/pre-receive.d/bart-git-hook-runner
-```
-
-## Runtime Configurations
-
-The framework is driven from a configuration file that defines the relevant hooks to run each project.
-
-All the configuration lives in `$bart_home/conf/hooks.conf`.
-
-The main section of the configuration defines the relevant hook classes to run for each git hook type.
+An action is associated with a type of Git Hook (i.e. a `GitHookRunner`), by listing the FQCN to the `GitHookAction` in the project configuration file. See below for an example of running `GerritApproved` during the Git pre-receive hook and two hooks during post-receive.
 
 ```ini
-[pre-receive]
-; List the hooks to run for pre-receive hooks
-; Run the git hook class defined in the `stop-the-line` section below
-names = stop-the-line
+[pre_receive]
+hook_actions = '\Bart\GitHook\GerritApproved'
 
-[post-receive]
-; List the hooks to run for post-receive hooks
-; Run the git hook classes defined in the `move-the-line` and `gerrit-merge` sections below
-names = move-the-line, gerrit-merge
-
-; ... you'd list any other hooks here, e.g. [pre-commit]
-
-;; The remaining sections match with the names defined above
-;; Some samples follow
-
-
-[stop-the-line]
-; Configures `Bart\Git_Hook\Stop_The_Line` as the class to run the stop-the-line hook
-class = Stop_The_Line
-enabled = yes
-
-;; E.g. configuration for name = stop-the-line
-[move-the-line]
-; Configures `Bart\Git_Hook\Build_In_Jenkins` as the class to run the move-the-line hook
-class = Build_In_Jenkins
-enabled = yes
-; Disables the hook for the git repository named `some-project` 
-enabled<some-project> = no
-
+[post_receive]
+hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 ```
-
 
 # Available GitHookAction classes
-## Stop The Line
-
-This hook checks the health of a jenkins job. See below for example configuration. See [[Jenkins]] for details of the class.
-
-```ini
-    ;; configuration snippet from BART_DIR/etc/php/hooks.conf
-    [jenkins]
-    class = Stop_The_Line
-    host = jenkins.example.com
-    
-    ; By default, the job name is inferred from the name of the repo
-    ; Otherwise, use this config to override
-    job_name = 'the-build'
-    
-    ; Show progress as hook runs
-    verbose = yes
-
-    enabled = yes
-```
-
-It will check the current health of the the "the-build" on the jenkins server at `jenkins.example.com`. If the job is currently unhealthy, the commit will be rejected unless the commit message contains the key "{buildfix}"
 
 ## Gerrit Approved?
 
-This hook will verify the commit being pushed has been approved in [[Gerrit Code Review|Gerrit]]. See below for example configuration.
+`GerritApproved` validates the commit has a [[Gerrit Code Review|Gerrit]] and that the review is approved & verified. Otherwise, the hook raises an exception.
 
-```ini
-    ;; configuration snippet from BART_DIR/etc/php/hooks.conf
-    [gerrit]
-    ; Show progress as hook runs
-    verbose = yes
-    enabled = yes
-```
+*Please NOTE* `GerritApproved` relies on the configuration outlined in [[Gerrit]]. 
 
-You will also be required to provide a configuration file for the `GerritConfig` class. See [[Gerrit]].
+## Gerrit Abandon
 
-## Gerrit Merge
+`GerritAbandon` will abandon any review linked to a `Change-Id` in the commit message. It does not fail if there are no `Change-Id`'s found. This is useful if you use Gerrit as only a code review tool, and not your Git management tool.
 
-If you are like us, then you may not want to rely on the replication plugin of the Gerrit code review system. In this case, you're stuck with manually merging your changes with `git push` and then abandoning your commits in Gerrit.
+*Please NOTE* `GerritAbandon` relies on the configuration outlined in [[Gerrit]]. 
 
-To get around this manual labor, we wrote a `GitHookAction` that will update the Gerrit database with the merged commit.
+## Jira Comment
 
-```ini
-;; configuration snippet from BART_DIR/etc/php/hooks.conf
-[gerrit-merge]
-;; NOTE that a separate configuration for underlying Gerrit service is located in gerrit.conf
-class = GerritMerge
-enabled = yes
-```
+`JiraComment` will post a comment on any ticket mentioned in a commit message. 
 
-See [[Gerrit]] for explanation about how we configure Bart for interacting with Gerrit.
+*Please NOTE* `JiraComment` relies on two types of configuration:
+1. The system configuration outlined in [[JiraClient]]
+2. `GitHookConfig` configuration defined for `jira.comment_template`
 
-# Commit Message Flags
+# History and deprecation
 
-A commit message flag is a way for the commit author to communicate with the build & hook system. A commit message flag is part of the commit message text and is identified by the following form, `{name}` or `{name:details}`. Some examples are `{nobuild:This commit bumps a version number}` or `{buildfix}`. The Git Hook system will parse the flags and they are used individually by each of the Hooks.
+The Git Hook code was some of the first code contributed to the Bart codebase and was finally upgraded in the 2.0.0-beta release. Several of the existing hooks were deprecated at that time and the majority framework was incompatibly replaced. This was primarily due to the change from system-wide configuration to [[Project Configuration]].
+
+## Commit Message Flags
+
+A commit message flag was a way for the commit author to communicate with the build & hook system. A commit message flag is part of the commit message text and is identified by the following form,
+* `{name}`, or
+* `{name:details}`
+
+Some examples were `{nobuild:This commit bumps a version number}` or `{buildfix}`. The Git Hook framework previously parsed the flags so they could be used individually by each of the Hooks. However, none of the existing hooks require the functionality. It's remains a useful convention that has potential to be picked up again.
        
+
