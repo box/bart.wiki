@@ -72,7 +72,7 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 
 # History and deprecation
 
-The Git Hook code was some of the first code contributed to the Bart codebase and was finally upgraded in the 2.0.0-beta release. Several of the existing hooks were deprecated at that time and the majority framework was incompatibly replaced. This was primarily due to the change from system-wide configuration to [[Project Configuration]].
+The Git Hook code was some of the first code contributed to the Bart codebase and was finally upgraded in the 2.0.0-beta release. Several of the existing hooks were deprecated at that time and the majority framework was incompatibly replaced. This was primarily due to the change from system-wide configuration to [[ProjectConfiguration]].
 
 ## Commit Message Flags
 
