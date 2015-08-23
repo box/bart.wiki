@@ -31,7 +31,7 @@ Currently Bart supports `pre-receive` and `post-receive`. This is mainly due to 
 
 ## Emergencies
 
-In the case of emergency, it might be undesirable to run the Hooks. In such a case, set the *very first* characters of the commit message to `EMERGENCY`. This will signal the `GitHooController` to skip all the hooks. 
+In the case of emergency, it might be undesirable to run the Hooks. In such a case, set the *very first* characters of the commit message to `EMERGENCY`. This will signal the `GitHooController` to skip all the hooks.
 
 If the configuration is set to send a notification email, then an email will be sent.
 
@@ -53,7 +53,7 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 
 `GerritApproved` validates the commit has a [[Gerrit Code Review|Gerrit]] and that the review is approved & verified. Otherwise, the hook raises an exception.
 
-*Please NOTE* `GerritApproved` relies on the configuration outlined in [[Gerrit]]. 
+*Please NOTE* `GerritApproved` relies on the configuration outlined in [[Gerrit]].
 
 ## Gerrit Abandon
 
@@ -69,6 +69,40 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 
 1. The system configuration outlined in [[JiraClient]]
 1. `GitHookConfig` configuration defined for `jira.comment_template`
+
+## Adding Custom Hook Actions
+
+The Git Hook framework is designed to provide a large deal of flexibility to the implementer. When we designed the system, we had two requirements:
+
+1. It should be easy for adopters of the framework to implement custom hooks
+1. Custom hooks should not be required to be merged into Bart
+
+We accomplished both of these. In order to create a custom hook, create a derived class that extends `GitHookAction`. Your custom hook class will be required to implement the following method:
+
+```php
+	/**
+	 * Run the action
+	 * @param \Bart\Git\Commit $commit commit to verify
+	 * @throws GitHookException if requirement fails
+	 */
+	public abstract function run(Commit $commit);
+```
+
+There are no requirements about the derived class's namespace or location on disk. It simply needs to be available to the autoloader or already loaded.
+
+Finally, all that's left is to list the hook action in the appropriate section of the project's `./etc/githook.conf` configuration.
+
+### An Example of Adding a Custom Hook Action
+
+Let's say we have a project called `battleship` and we want to add a hook action to validate a build passed in Travis CI prior to merging. Our steps will be as follows,
+
+1. Create a derived class from `GitHookAction` called, e.g., `\My\Namespace\TravisCIPassing`
+1. Implement the `run()` method
+1. Write some unit tests to make sure `TravisCIPassing` works
+1. Deploy the new code to the Git server
+1. Update the `./etc/githook.conf` file in the `battleship` repository so that it lists `\My\Namespace\TravisCIPassing` for the `pre-receive.hook_actions` setting.
+
+Incidentally, if someone actually does create this hook, please submit a pull request to add it to Bart. =)
 
 # History and deprecation
 
