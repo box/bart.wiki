@@ -11,7 +11,40 @@ With it you can,
 
 ## Method Breakdown
 
-_To be written_
+* `isHealthy()` - Checks the health of the Jenkins project by checking if the last completed build was successful.
+* `start(array $buildParams = [])` - Starts a new build, with the set of build parameters (`$buildParams`).
+* `queryStatus()` - Checks the status of the latest build.
+* `waitUntilComplete($pollPeriod = 1, $timeoutAfter = 45)` - Polls Jenkins every `$pollPeriod` **seconds**, until the latest build is complete, or if the timeout is reached. The `$timeoutAfter` is set in **minutes**.
+
+## Example
+
+In order to create a Jenkins `Job`, a `\Bart\Jenkins\Connection` class needs to be instantiated. If the Jenkins instance doesn't allow anonymous connections, authentication can be set via the `setAuth()` method.
+```php
+$domain = 'jenkins.example.com';
+$connection = new \Bart\Jenkins\Connection($domain);
+```
+
+Now the `Job` class can be instantiated with a specific project path.
+```php
+// This path is just a copy-paste from your Jenkins web UI
+$projectPath = 'job/BaseProject/job/SubProject';
+$job = new \Bart\Jenkins\Job($connection, $projectPath);
+```
+To start a new build, it is as simple as calling the `start()` method with a set of build parameters.
+```php
+$buildParams = [
+  "key" => "value",
+];
+$job->start($buildParams);
+```
+
+# Jenkins Connection
+
+`\Bart\Jenkins\Connection` provides an interface between the remote Jenkins REST API and client code. This class also allows the specification of a protocol, i.e. HTTP or HTTPS, along with the port that the Jenkins instance is running on.
+
+## Method Breakdown
+
+* `setAuth($user, $token)` - If your Jenkins instance doesn't allow anonymous connections, authentication must be set via this method.
 
 # Jenkins Git Hooks
 
