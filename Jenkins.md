@@ -1,6 +1,6 @@
 # Jenkins Jobs
 
-`\Bart\Jenkins\Job` provides a nice client for the [Jenkins JSON API](https://wiki.jenkins-ci.org/display/JENKINS/Remote+access+API).
+`\Bart\Jenkins\Job` provides a light client for the [Jenkins JSON API](https://wiki.jenkins-ci.org/display/JENKINS/Remote+access+API).
 
 With it you can,
 
