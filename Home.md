@@ -66,4 +66,4 @@ See [Pages](https://github.com/box/bart/wiki/_pages) for a full list.
 See the [[Unit Testing]] page.
 
 # Logging
-Bart initially used a home grown class called [[Witness]] to deal with reporting output back to standard out. It was a sad attempt and we eventually decided to replace it with [Pear's Log4PHP](http://logging.apache.org/log4php/docs/introduction.html). See [[Bart Log4PHP|Log4PHP]] for some enhancements Bart provides to Log4PHP, as well as a sample configuration.
+Bart initially used a home grown class called [[Witness]] to deal with reporting output back to standard out. It was a sad attempt and we eventually decided to replace it with [Log4PHP](http://logging.apache.org/log4php/docs/introduction.html). See [[Bart Log4PHP|Log4PHP]] for some enhancements Bart provides to Log4PHP, as well as a sample configuration.
