@@ -6,7 +6,7 @@ Out of the box, PHP has a lot of support for wrangling primitive values, but sti
 
 # Strings
 
-* `Strings::endsWith($fullString, $subString)` and `Strings::startsWith($fullString, $subString)` - Never again remind yourself to deal with the edge cases of these simple questions
+* `Strings::endsWith($fullString, $subString)` and `Strings::startsWith($fullString, $subString)` - Never again remind yourself how to deal with the edge cases of these simple questions
 * `Strings::summarize()` shortens a string for display when space is limited
 * `Strings::titleize()` makes strings more appropriate for use in titles (i.e. capitalizes first letters)
 * `Strings::isNullOrEmpty()` makes client code much easier to read
