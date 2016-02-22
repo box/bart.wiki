@@ -70,6 +70,24 @@ hook_actions = '\Bart\GitHook\JiraComment', '\Bart\GitHook\GerritAbandon'
 1. The system configuration outlined in [[JiraClient]]
 1. `GitHookConfig` configuration defined for `jira.comment_template`
 
+## Code Freeze
+
+A Code Freeze is when users are requested to refrain from pushing new code. This is often done during maintenance or critical business windows. When using the Bart Git Hooks framework, enforcing a Code Freeze is straightforward.
+
+To use the hook, follow two steps,
+
+1. Define your `githooksystem.conf` file on disk (snippet below). This file will define which repositories are frozen and, optionally, which users are exempt from the freeze. For an entire breakdown of the configuration file, see:
+  1. The `README()` method in the [CodeFreeze](/box/bart/blob/master/src/Bart/GitHook/CodeFreeze.php) class itself.
+  1. The documentation on Bart [[Configuration]] classes.
+1. Add the `\Bart\GitHook\CodeFreeze` class to your `pre-receive` hook list.  
+
+```ini
+; githooksystem.conf snippet
+[frozen]
+repo_names = 'all'
+super_users = clouseau, dreyfus
+```
+
 ## Adding Custom Hook Actions
 
 The Git Hook framework is designed to provide a large deal of flexibility to the implementer. When we designed the system, we had two requirements:
@@ -116,4 +134,3 @@ A commit message flag was a way for the commit author to communicate with the bu
 
 Some examples were `{nobuild:This commit bumps a version number}` or `{buildfix}`. The Git Hook framework previously parsed the flags so they could be used individually by each of the Hooks. However, none of the existing hooks require the functionality. It's remains a useful convention that has potential to be picked up again.
        
-
